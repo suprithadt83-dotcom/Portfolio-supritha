@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPRITHA DT - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg-light: #f3e8ff;
+            --primary-bg-dark: #a78bfa;
+            --secondary-bg-light: #e0f2fe;
+            --accent-pink: #f472b6;
+            --accent-purple: #c084fc;
+            --accent-blue: #60a5fa;
+            --text-dark: #374151;
+            --text-light: #f9fafb;
+            --gradient-1: linear-gradient(135deg, #a78bfa 0%, #d8b4fe 100%);
+            --gradient-2: linear-gradient(135deg, #f472b6 0%, #fbcfe8 100%);
+            --gradient-3: linear-gradient(135deg, #60a5fa 0%, #a7f3d0 100%);
+            --gradient-hover-1: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+            --gradient-hover-2: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            --section-padding: 80px 5%;
+            --border-radius-lg: 1.5rem;
+            --box-shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.1);
+            --box-shadow-md: 0 8px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent-pink);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 2rem;
+            line-height: 0;
+            color: var(--text-light);
+        }
+
+        .hero {
+            background: var(--gradient-3);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--section-padding);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatBubble 10s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .hero::after {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatBubble {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            50% { transform: translate(20px, 20px) scale(1.1); opacity: 0.6; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--accent-pink);
+            box-shadow: var(--box-shadow-lg);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.05) rotate(3deg);
+            border-color: var(--accent-purple);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--text-light);
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: var(--box-shadow-md);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-pink);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        section {
+            padding: var(--section-padding);
+            background: var(--primary-bg-light);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        section:nth-of-type(even) {
+            background: var(--secondary-bg-light);
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent-purple);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--accent-pink);
+            margin: 1rem auto 0;
+            border-radius: 5px;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .contact-info {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-lg);
+            text-align: left;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .contact-info p i {
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--accent-purple);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--box-shadow-lg);
+            border-left-color: var(--accent-pink);
+        }
+
+        .skill-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-blue);
+        }
+
+        .skill-list {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .skill-list li {
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        .skill-list li::before {
+            content: '•';
+            color: var(--accent-pink);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--accent-purple);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 2rem 0;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+            text-align: left;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-pink);
+            border-radius: 50%;
+            top: 2.5rem;
+            z-index: 1;
+            border: 4px solid var(--primary-bg-light);
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-card {
+            background: #fff;
+            padding: 1.8rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-lg);
+        }
+
+        .timeline-card h3 {
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-card p.company-details {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-card ul {
+            list-style: none;
+            font-size: 1rem;
+            color: #444;
+        }
+
+        .timeline-card ul li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .timeline-card ul li::before {
+            content: '•';
+            color: var(--accent-pink);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            line-height: 1;
+            top: 0;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--box-shadow-lg);
+            border: 2px solid var(--accent-pink);
+        }
+
+        .project-card h3 {
+            font-size: 1.8rem;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-links a {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: var(--box-shadow-md);
+            white-space: nowrap;
+        }
+
+        .project-links a:hover {
+            background: var(--gradient-hover-1);
+            transform: translateY(-3px);
+        }
+
+        /* Education & Certifications Section */
+        .edu-cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-lg);
+            border: 2px solid var(--accent-blue);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 0.8rem;
+        }
+
+        .card .year {
+            font-weight: 600;
+            color: var(--accent-purple);
+            font-size: 1.1rem;
+        }
+
+        .card a {
+            color: var(--accent-pink);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .card a:hover {
+            color: var(--accent-purple);
+            text-decoration: underline;
+        }
+
+        /* Awards section within Education */
+        .awards-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            font-size: 1.1rem;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .awards-list li {
+            background: var(--secondary-bg-light);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius-lg);
+            border-left: 6px solid var(--accent-pink);
+            box-shadow: var(--box-shadow-md);
+            transition: transform 0.3s ease, background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .awards-list li::before {
+            content: '\2B50'; /* Star emoji */
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+        }
+        .awards-list li span {
+            display: block;
+            padding-left: 30px; /* Offset for the star */
+        }
+        .awards-list li:hover {
+            transform: translateY(-5px);
+            background: #e0e7fa;
+        }
+
+
+        /* Contact Section (using existing info) */
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background: var(--gradient-2);
+            color: var(--text-light);
+            padding: 1.5rem 2rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--box-shadow-md);
+            transition: transform 0.3s ease, background 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .contact-item:hover {
+            background: var(--gradient-hover-2);
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 1.8rem;
+        }
+
+        .contact-item span {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+
+        footer {
+            background: var(--primary-bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 1rem;
+        }
+
+        /* Font Awesome Icons */
+        .fa-linkedin-in:before { content: "\f0e1"; }
+        .fa-github:before { content: "\f09b"; }
+        .fa-envelope:before { content: "\f0e0"; }
+        .fa-phone:before { content: "\f095"; }
+        .fa-briefcase:before { content: "\f0b1"; }
+        .fa-graduation-cap:before { content: "\f19d"; }
+        .fa-certificate:before { content: "\f0a3"; }
+        .fa-award:before { content: "\f559"; }
+
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            h2 {
+                font-size: 2.5rem;
+            }
+            .experience-timeline::before {
+                left: 10px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem;
+                padding-right: 0;
+            }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 0;
+                margin-left: -10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 3%;
+            }
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100%;
+                background: var(--gradient-1);
+                padding-top: 5rem;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+            nav.open {
+                right: 0;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav ul li {
+                margin: 1.5rem 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero {
+                min-height: 80vh;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .profile-pic {
+                width: 150px;
+                height: 150px;
+            }
+            h2 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-info {
+                margin-top: 2rem;
+            }
+            .contact-info p {
+                justify-content: center;
+            }
+            .skills-grid, .projects-grid, .edu-cert-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-padding {
+                padding: 60px 3%;
+            }
+            .timeline-card h3 {
+                font-size: 1.3rem;
+            }
+            .timeline-card p.company-details {
+                font-size: 0.9rem;
+            }
+            .timeline-card ul li {
+                font-size: 0.9rem;
+            }
+            .project-card h3 {
+                font-size: 1.5rem;
+            }
+            .project-card p {
+                font-size: 0.95rem;
+            }
+            .project-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .project-links a {
+                width: 100%;
+                text-align: center;
+            }
+            .contact-details {
+                flex-direction: column;
+            }
+            .contact-item {
+                width: 100%;
+                justify-content: center;
+            }
+            .awards-list li {
+                font-size: 1rem;
+            }
+            .awards-list li::before {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            .section-padding {
+                padding: 40px 3%;
+            }
+            .social-links a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+            .timeline-item {
+                padding-left: 2rem;
+            }
+            .timeline-item::after {
+                width: 16px;
+                height: 16px;
+                top: 2rem;
+                margin-left: -8px;
+            }
+            .contact-info h3 {
+                font-size: 1.5rem;
+            }
+            .contact-info p {
+                font-size: 1rem;
+            }
+            .contact-info p i {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo">SUPRITHA DT</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education & Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="static/1000138482.jpg" alt="Supritha DT Profile Picture" class="profile-pic">
+            <h1>Hi, I'm Supritha DT</h1>
+            <p>A passionate Senior Software Development Engineer crafting scalable and resilient solutions.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/supritha-dt-517a80167/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/suprithadt83-dotcom" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:suprithadt83@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+919344588535" aria-label="Phone"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="section-content about-grid">
+            <div class="about-text">
+                <p>As a Senior Software Development Engineer, I bring a robust background in designing and implementing high-performance, scalable systems. My expertise spans across Java, Spring Boot, Microservices, and cloud platforms like AWS.</p>
+                <p>I thrive in environments that challenge me to optimize workflows, re-architect critical modules for efficiency, and build comprehensive platforms that aggregate complex data for global stakeholders. My focus is always on delivering impactful solutions that significantly improve system throughput and reduce operational latencies.</p>
+                <p>I'm passionate about leveraging cutting-edge technologies like Generative AI and LLM Integration to automate and innovate, and I'm dedicated to applying best practices in security, observability, and distributed systems to ensure robust and maintainable software.</p>
+            </div>
+            <div class="contact-info">
+                <h3>Let's Connect!</h3>
+                <p><i class="fas fa-envelope"></i> suprithadt83@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +919344588535</p>
+                <p><i class="fab fa-linkedin-in"></i> <a href="https://www.linkedin.com/in/supritha-dt-517a80167/" target="_blank">LinkedIn Profile</a></p>
+                <p><i class="fab fa-github"></i> <a href="https://github.com/suprithadt83-dotcom" target="_blank">GitHub Profile</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="section-content skills-grid">
+            <div class="skill-item">
+                <h3>Core Technologies</h3>
+                <ul class="skill-list">
+                    <li>Java, Springboot, Spring Data JPA, Spring Security</li>
+                    <li>PostgreSQL, MYSQL, MongoDB</li>
+                    <li>Junit, Mockito, Swagger documentation, Git</li>
+                </ul>
+            </div>
+            <div class="skill-item">
+                <h3>Architecture & DevOps</h3>
+                <ul class="skill-list">
+                    <li>Microservices, Distributed Systems</li>
+                    <li>Service Discovery, API Gateway, Resilience4j</li>
+                    <li>OAuth2, JWT, KeyCloak, CICD</li>
+                </ul>
+            </div>
+            <div class="skill-item">
+                <h3>Cloud & Observability</h3>
+                <ul class="skill-list">
+                    <li>AWS, Cloud Computing, Docker</li>
+                    <li>Prometheus, Loki, Tempo, FluentBit</li>
+                    <li>Open Telemetry</li>
+                </ul>
+            </div>
+            <div class="skill-item">
+                <h3>AI & Others</h3>
+                <ul class="skill-list">
+                    <li>Generative AI, LLM Integration</li>
+                    <li>Unit Testing, OOP, Flask</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2>Professional Experience</h2>
+        <div class="section-content experience-timeline">
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>Senior Software Development Engineer</h3>
+                    <p class="company-details">Brillio, Bengaluru, Karnataka | 07/2023 - Present</p>
+                    <ul>
+                        <li>Spearheaded end-to-end development of 20+ features for a Network Planning Tool, reducing project modeling time by 30%.</li>
+                        <li>Re-architected Cron module, optimizing Data Access Layer and queries, reducing execution latency by 60%.</li>
+                        <li>Engineered Consolidated Reporting Platform for global stakeholders using non-blocking async pipeline, Java Multi-threading and DB Streaming, aggregating 1M+ records.</li>
+                        <li>Orchestrated event-driven pipeline for mission-critical downstream data via Real-Time and Near-Real-Time processing, ensuring data integrity.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-card">
+                    <h3>System Engineer</h3>
+                    <p class="company-details">TCS, Chennai, Tamil Nadu | 10/2020 - 07/2023</p>
+                    <ul>
+                        <li>Developed scalable Spring Boot REST APIs and Spring Batch jobs for US retail supply chain and payment systems, optimizing high-volume data pipelines.</li>
+                        <li>Pioneered Java TCP Socket Client to ingest real-time supplier feeds, integrating with third-party SOAP web services to automate courier selection, slashing shipping expenditures by 15%.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="section-content projects-grid">
+            <div class="project-card">
+                <h3>COURSE MANAGEMENT</h3>
+                <p>Engineered a modular Spring Boot backend using decoupled service patterns and Docker for high availability. Implemented a robust security layer with Keycloak for OAuth 2.0 and centralized IAM. Established a comprehensive monitoring ecosystem using OpenTelemetry, Prometheus, Grafana, Loki, and Tempo, reducing MTTR by 50%. Optimized data integrity and throughput with a hybrid database strategy (PostgreSQL & MongoDB), improving performance by 30%.</p>
+                <div class="project-links">
+                    <a href="https://github.com/suprithadt83-dotcom/CourseManagement" target="_blank"><i class="fab fa-github"></i> GitHub Link</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>PORTFOLIO GENERATION AGENT</h3>
+                <p>Built an application leveraging Gemini 2.0 Flash (LLM) to transform unstructured PDF data into responsive portfolio websites. Architected a seamless deployment workflow via GitHub REST API for automated repository initialization and GitHub Actions triggering, achieving 100% automated hosting on GitHub Pages. Devised asynchronous multi-threading in Flask to manage concurrent AI generation tasks, reducing user latency by 40%, and implemented prompt engineering for high-fidelity data extraction.</p>
+                <div class="project-links">
+                    <a href="https://github.com/suprithadt83-dotcom/PortfolioGenerationAgent" target="_blank"><i class="fab fa-github"></i> GitHub Link</a>
+                    <a href="https://suprithadt83-dotcom.github.io/Portfolio-selvaraj/" target="_blank"><i class="fas fa-external-link-alt"></i> Sample Output</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Education & Certifications</h2>
+        <div class="section-content edu-cert-grid">
+            <div class="card">
+                <h3><i class="fas fa-graduation-cap"></i> Bachelor of Engineering</h3>
+                <p>Bannari Amman Institute of Technology</p>
+                <p>Tamil Nadu, India</p>
+                <p class="year">07/2016 - 07/2020</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-certificate"></i> AWS Certified Developer – Associate</h3>
+                <p>Amazon Web Services</p>
+                <p class="year">Issued: November 2024</p>
+                <a href="https://drive.google.com/file/d/1Bl2P21nhBTd26Gj9AoEB9HxfmoSpmNel/view" target="_blank">View Certificate</a>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-award"></i> Honors and Awards</h3>
+                <ul class="awards-list">
+                    <li><span>High-Impact Team Award (2x Recipient)</span></li>
+                    <li><span>Employee of the Month</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+        <div class="section-content contact-content">
+            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!</p>
+            <div class="contact-details">
+                <a href="mailto:suprithadt83@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>suprithadt83@gmail.com</span>
+                </a>
+                <a href="tel:+919344588535" class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+919344588535</span>
+                </a>
+                <a href="https://www.linkedin.com/in/supritha-dt-517a80167/" target="_blank" class="contact-item">
+                    <i class="fab fa-linkedin-in"></i>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/suprithadt83-dotcom" target="_blank" class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SUPRITHA DT. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const nav = document.querySelector('nav');
+            const navLinks = document.querySelectorAll('.nav-links li a');
+            const sections = document.querySelectorAll('section');
+
+            hamburger.addEventListener('click', () => {
+                nav.classList.toggle('open');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('open');
+                    // Add active class logic
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Set active class on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+            // Initialize the active class for the home section on load
+            const homeLink = document.querySelector('a[href="#home"]');
+            if (homeLink) {
+                homeLink.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
